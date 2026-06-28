@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Italian Pizza PWD – Islamabad</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:#0f0f0f;color:#f0ebe3;font-family:'Inter',sans-serif;overflow-x:hidden;}
+
+:root{
+  --red:#D4291A;
+  --gold:#F5A623;
+  --cream:#FFF8F0;
+  --dark:#0f0f0f;
+  --card:#1a1a1a;
+  --border:rgba(255,255,255,0.07);
+  --muted:#888;
+}
+
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:#0f0f0f;}
+::-webkit-scrollbar-thumb{background:var(--red);border-radius:4px;}
+
+/* ─── NAV (no deals link) ─── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 24px;
+  background:rgba(15,15,15,0.92);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(212,41,26,0.18);
+}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;}
+.logo-icon{font-size:1.8rem;}
+.logo-text{font-family:'Playfair Display',serif;font-size:1.2rem;color:#fff;line-height:1.1;}
+.logo-text span{color:var(--red);display:block;font-size:0.68rem;font-style:italic;font-weight:400;letter-spacing:.05em;}
+.nav-r{display:flex;align-items:center;gap:12px;}
+.nav-links{display:none;}
+@media(min-width:640px){.nav-links{display:flex;gap:22px;}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;transition:color .2s;}
+.nav-links a:hover{color:var(--gold);}}
+.cart-btn{
+  background:var(--red);color:#fff;border:none;border-radius:50px;
+  padding:10px 20px;font-size:.85rem;font-weight:700;cursor:pointer;
+  display:flex;align-items:center;gap:8px;transition:background .2s;
+  white-space:nowrap;box-shadow:0 2px 12px rgba(212,41,26,.3);
+}
+.cart-btn:hover{background:#b5210f;}
+.c-badge{
+  background:var(--gold);color:#0f0f0f;border-radius:50%;
+  width:20px;height:20px;display:flex;align-items:center;justify-content:center;
+  font-size:.68rem;font-weight:800;
+}
+
+/* ─── HERO ─── */
+.hero{
+  position:relative;min-height:100svh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:120px 24px 80px;
+  overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;z-index:0;
+  background:url('https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1600&q=90') center/cover no-repeat;
+}
+.hero-bg::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to bottom,
+    rgba(10,10,10,.8) 0%,
+    rgba(10,10,10,.55) 40%,
+    rgba(10,10,10,.92) 100%);
+}
+.hero-content{position:relative;z-index:1;max-width:680px;}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(212,41,26,.18);border:1px solid rgba(212,41,26,.45);
+  border-radius:50px;padding:8px 20px;
+  font-size:.75rem;font-weight:600;color:var(--red);letter-spacing:.1em;text-transform:uppercase;
+  margin-bottom:26px;
+}
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(3rem,11vw,6rem);
+  font-weight:900;line-height:1.02;color:#fff;
+  text-shadow:0 2px 30px rgba(0,0,0,.7);
+}
+.hero h1 em{color:var(--red);font-style:italic;}
+.hero-sub{
+  margin-top:20px;
+  font-size:clamp(.95rem,3.5vw,1.15rem);
+  color:rgba(255,255,255,.7);line-height:1.7;max-width:480px;margin-inline:auto;
+}
+.hero-stats{
+  display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:30px 0 36px;
+}
+.stat{
+  background:rgba(255,255,255,.08);
+  backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:50px;padding:8px 18px;
+  font-size:.82rem;color:rgba(255,255,255,.85);
+  display:flex;align-items:center;gap:6px;
+}
+.stat.hot{border-color:rgba(245,166,35,.45);color:var(--gold);}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;}
+.btn-red{
+  background:var(--red);color:#fff;border:none;border-radius:50px;
+  padding:16px 34px;font-size:1rem;font-weight:700;cursor:pointer;
+  transition:all .2s;text-decoration:none;display:inline-block;
+  box-shadow:0 4px 24px rgba(212,41,26,.45);
+}
+.btn-red:hover{background:#b5210f;transform:translateY(-2px);}
+.btn-ghost{
+  background:transparent;color:#fff;
+  border:1.5px solid rgba(255,255,255,.35);border-radius:50px;
+  padding:14px 30px;font-size:1rem;font-weight:600;cursor:pointer;
+  transition:all .2s;text-decoration:none;display:inline-block;
+}
+.btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.06);}
+
+.scroll-hint{
+  position:absolute;bottom:30px;left:50%;transform:translateX(-50%);
+  z-index:1;display:flex;flex-direction:column;align-items:center;gap:6px;
+  color:rgba(255,255,255,.35);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;
+  animation:bob 2s ease-in-out infinite;
+}
+@keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(7px)}}
+.scroll-arrow{width:20px;height:20px;border-right:2px solid rgba(255,255,255,.3);border-bottom:2px solid rgba(255,255,255,.3);transform:rotate(45deg);}
+
+/* ─── SECTION COMMON ─── */
+section{padding:72px 20px;}
+.max-w{max-width:980px;margin:0 auto;}
+.s-label{
+  text-transform:uppercase;letter-spacing:.14em;
+  font-size:.72rem;color:var(--red);font-weight:700;margin-bottom:10px;
+  display:flex;align-items:center;gap:8px;
+}
+.s-label::before{content:'';display:block;width:28px;height:2px;background:var(--red);}
+.s-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2rem,6vw,3rem);font-weight:900;color:#fff;line-height:1.08;
+  margin-bottom:8px;
+}
+.s-sub{color:var(--muted);font-size:.95rem;line-height:1.7;max-width:500px;}
+
+/* ─── FEATURED DEALS CARDS ─── */
+#deals{
+  background:#0f0f0f;
+  position:relative;
+}
+#deals::before{
+  content:'';position:absolute;inset:0;
+  background:url('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=1600&q=80') center/cover no-repeat;
+  opacity:.06;
+}
+#deals .max-w{position:relative;z-index:1;}
+.deals-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(290px,1fr));
+  gap:20px;margin-top:36px;
+}
+.deal-card{
+  position:relative;border-radius:22px;overflow:hidden;
+  background:var(--card);border:1px solid var(--border);
+  cursor:pointer;transition:border-color .25s,transform .2s;
+  display:flex;flex-direction:column;
+}
+.deal-card:hover{border-color:rgba(212,41,26,.55);transform:translateY(-5px);}
+.deal-card:hover .deal-img img{transform:scale(1.07);}
+.deal-img{height:200px;overflow:hidden;position:relative;}
+.deal-img img{width:100%;height:100%;object-fit:cover;transition:transform .35s ease;display:block;}
+.deal-save-tag{
+  position:absolute;top:14px;left:14px;
+  background:var(--red);color:#fff;
+  border-radius:50px;padding:5px 12px;
+  font-size:.68rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;
+}
+.deal-body{padding:18px;flex:1;display:flex;flex-direction:column;gap:7px;}
+.deal-name{font-weight:700;font-size:1rem;color:#fff;line-height:1.25;}
+.deal-desc{font-size:.8rem;color:var(--muted);line-height:1.55;flex:1;}
+.deal-footer{display:flex;align-items:center;justify-content:space-between;margin-top:12px;}
+.deal-price{display:flex;align-items:baseline;gap:7px;}
+.dp-now{font-size:1.15rem;font-weight:800;color:var(--gold);}
+.dp-was{font-size:.78rem;color:var(--muted);text-decoration:line-through;}
+.add-to-cart{
+  background:var(--red);color:#fff;border:none;
+  width:38px;height:38px;border-radius:50%;font-size:1.3rem;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:background .2s,transform .1s;flex-shrink:0;
+  box-shadow:0 2px 10px rgba(212,41,26,.4);
+}
+.add-to-cart:hover{background:#b5210f;transform:scale(1.1);}
+
+/* ─── MENU SECTION ─── */
+#menu{
+  background:#111;
+  position:relative;
+}
+#menu::before{
+  content:'';position:absolute;inset:0;
+  background:url('https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?w=1400&q=70') center/cover no-repeat;
+  opacity:.05;
+}
+#menu .max-w{position:relative;z-index:1;}
+.menu-tabs{
+  display:flex;gap:10px;flex-wrap:wrap;margin:28px 0 32px;
+}
+.tab{
+  background:transparent;border:1px solid rgba(255,255,255,.14);
+  color:var(--muted);border-radius:50px;padding:10px 22px;
+  font-size:.82rem;font-weight:600;cursor:pointer;
+  transition:all .2s;display:flex;align-items:center;gap:7px;
+  white-space:nowrap;
+}
+.tab.on,.tab:hover{background:var(--red);border-color:var(--red);color:#fff;}
+.menu-list{display:grid;gap:12px;}
+.m-item{
+  background:var(--card);border:1px solid var(--border);border-radius:16px;
+  display:flex;align-items:center;gap:0;overflow:hidden;
+  cursor:pointer;transition:border-color .2s,transform .15s;
+}
+.m-item:hover{border-color:rgba(212,41,26,.4);transform:translateY(-2px);}
+.m-item:hover .mi-img img{transform:scale(1.08);}
+.mi-img{width:110px;height:95px;flex-shrink:0;overflow:hidden;position:relative;}
+.mi-img img{width:100%;height:100%;object-fit:cover;transition:transform .3s;}
+.mi-img-ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:2.5rem;background:#222;}
+.mi-body{flex:1;padding:14px 16px;display:flex;flex-direction:column;gap:4px;}
+.mi-name{font-weight:700;font-size:.95rem;color:#fff;}
+.mi-desc{font-size:.76rem;color:var(--muted);line-height:1.5;}
+.mi-foot{display:flex;align-items:center;justify-content:space-between;margin-top:6px;}
+.mi-price{color:var(--gold);font-weight:800;font-size:.95rem;}
+.mi-sizes{font-size:.67rem;color:var(--muted);}
+.mi-add{
+  background:var(--red);color:#fff;border:none;
+  width:32px;height:32px;border-radius:50%;font-size:1.1rem;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:background .2s;margin-right:14px;flex-shrink:0;
+}
+.mi-add:hover{background:#b5210f;}
+.m-cat{display:none;}
+.m-cat.on{display:grid;}
+
+/* ─── WHY US ─── */
+#why{background:#0f0f0f;}
+.why-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:32px;
+}
+@media(min-width:640px){.why-grid{grid-template-columns:repeat(4,1fr);}}
+.why-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:18px;padding:26px 18px;text-align:center;
+  transition:border-color .2s;
+}
+.why-card:hover{border-color:rgba(212,41,26,.35);}
+.why-icon{font-size:2.2rem;margin-bottom:14px;}
+.why-label{font-weight:700;font-size:.9rem;color:#fff;margin-bottom:5px;}
+.why-desc{font-size:.75rem;color:var(--muted);line-height:1.55;}
+
+/* ─── REVIEWS ─── */
+#reviews{background:#111;}
+.rating-hero{
+  display:flex;align-items:center;gap:20px;
+  margin-bottom:30px;padding:24px;
+  background:linear-gradient(135deg,rgba(212,41,26,.1),rgba(245,166,35,.06));
+  border:1px solid rgba(212,41,26,.2);border-radius:20px;
+  flex-wrap:wrap;
+}
+.r-big{font-family:'Playfair Display',serif;font-size:5rem;font-weight:900;color:#fff;line-height:1;}
+.r-details .stars-row{color:var(--gold);font-size:1.3rem;letter-spacing:2px;margin-bottom:4px;}
+.r-details p{color:var(--muted);font-size:.82rem;}
+.reviews-grid{display:grid;gap:14px;}
+@media(min-width:600px){.reviews-grid{grid-template-columns:1fr 1fr;}}
+.r-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;}
+.r-head{display:flex;align-items:center;gap:12px;margin-bottom:12px;}
+.r-av{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.92rem;color:#fff;flex-shrink:0;}
+.r-name{font-weight:700;font-size:.9rem;color:#fff;}
+.r-meta{font-size:.7rem;color:var(--muted);}
+.r-stars{color:var(--gold);font-size:.78rem;}
+.r-text{font-size:.85rem;color:var(--muted);line-height:1.65;}
+.r-response{margin-top:12px;padding:10px 13px;background:rgba(212,41,26,.06);border-left:2px solid var(--red);border-radius:0 8px 8px 0;}
+.r-response p{font-size:.74rem;color:rgba(255,255,255,.5);line-height:1.55;}
+.r-response strong{color:rgba(255,255,255,.7);font-size:.7rem;}
+
+/* ─── CONTACT ─── */
+#contact{background:#0f0f0f;}
+.contact-wrap{display:grid;gap:22px;margin-top:30px;}
+@media(min-width:600px){.contact-wrap{grid-template-columns:1fr 1fr;}}
+.contact-box{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:26px;}
+.c-row{display:flex;align-items:flex-start;gap:14px;padding:13px 0;border-bottom:1px solid var(--border);}
+.c-row:last-of-type{border-bottom:none;}
+.c-ico{font-size:1.25rem;flex-shrink:0;margin-top:2px;}
+.c-info strong{display:block;font-size:.88rem;color:#fff;margin-bottom:2px;}
+.c-info span,.c-info a{font-size:.8rem;color:var(--muted);text-decoration:none;}
+.c-info a{color:var(--gold);}
+.map-box{background:var(--card);border:1px solid var(--border);border-radius:20px;overflow:hidden;min-height:240px;display:flex;flex-direction:column;}
+.map-placeholder{flex:1;background:linear-gradient(135deg,#1a1a1a,#222);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:28px;text-align:center;}
+.map-placeholder .map-icon{font-size:2.8rem;}
+.map-placeholder p{font-size:.83rem;color:var(--muted);line-height:1.55;}
+.map-cta{background:var(--red);color:#fff;border:none;padding:14px;font-size:.88rem;font-weight:700;cursor:pointer;transition:background .2s;text-decoration:none;display:block;text-align:center;}
+.map-cta:hover{background:#b5210f;}
+
+/* ─── FOOTER ─── */
+footer{background:#080808;border-top:1px solid var(--border);padding:30px 20px;text-align:center;}
+.footer-logo{font-family:'Playfair Display',serif;font-size:1.4rem;color:#fff;margin-bottom:7px;}
+.footer-logo span{color:var(--red);}
+footer p{font-size:.78rem;color:var(--muted);line-height:1.65;}
+footer a{color:var(--gold);text-decoration:none;}
+
+/* ─── CART SHEET ─── */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:500;display:none;align-items:flex-end;justify-content:center;}
+.overlay.open{display:flex;}
+.sheet{
+  background:#1a1a1a;border-radius:28px 28px 0 0;
+  width:100%;max-width:520px;max-height:92svh;
+  display:flex;flex-direction:column;
+  box-shadow:0 -8px 48px rgba(0,0,0,.6);
+}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;padding:20px 22px 16px;border-bottom:1px solid var(--border);}
+.sheet-title{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:#fff;}
+.close-x{background:rgba(255,255,255,.08);border:none;color:#fff;width:34px;height:34px;border-radius:50%;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.sheet-body{flex:1;overflow-y:auto;padding:14px 22px;}
+.empty-cart{text-align:center;padding:40px 20px;color:var(--muted);font-size:.9rem;}
+.cart-line{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);}
+.cart-line:last-child{border-bottom:none;}
+.cl-name{flex:1;font-size:.85rem;color:#fff;line-height:1.4;}
+.cl-qty{display:flex;align-items:center;gap:8px;}
+.q-btn{background:rgba(255,255,255,.1);border:none;color:#fff;width:26px;height:26px;border-radius:50%;cursor:pointer;font-size:.9rem;display:flex;align-items:center;justify-content:center;}
+.q-btn:hover{background:var(--red);}
+.cl-price{font-size:.88rem;font-weight:700;color:var(--gold);white-space:nowrap;}
+
+/* ─── EXTRAS SECTION IN CART ─── */
+.extras-section{
+  margin:16px 0;padding:16px;
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);
+  border-radius:16px;
+}
+.extras-title{font-size:.82rem;font-weight:700;color:#fff;margin-bottom:12px;display:flex;align-items:center;gap:6px;}
+.extras-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.extra-item{
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);
+  border-radius:10px;padding:10px 12px;cursor:pointer;
+  transition:border-color .2s,background .2s;
+}
+.extra-item:hover,.extra-item.selected{border-color:var(--red);background:rgba(212,41,26,.1);}
+.extra-item.selected .extra-check{background:var(--red);}
+.extra-left{display:flex;flex-direction:column;gap:2px;}
+.extra-name{font-size:.78rem;font-weight:600;color:#fff;}
+.extra-price{font-size:.7rem;color:var(--gold);}
+.extra-check{
+  width:20px;height:20px;border-radius:50%;border:1.5px solid rgba(255,255,255,.25);
+  display:flex;align-items:center;justify-content:center;font-size:.65rem;
+  flex-shrink:0;transition:background .2s;
+}
+
+/* ─── DELIVERY FORM ─── */
+.sheet-foot{padding:16px 22px 24px;border-top:1px solid var(--border);}
+.total-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;}
+.total-row span:first-child{font-size:.85rem;color:var(--muted);}
+.total-row span:last-child{font-size:1.3rem;font-weight:800;color:var(--gold);font-family:'Playfair Display',serif;}
+.form-fields{display:flex;flex-direction:column;gap:10px;margin-bottom:14px;}
+.form-fields input,.form-fields textarea{
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);
+  border-radius:12px;padding:12px 14px;font-size:.88rem;color:#fff;
+  font-family:'Inter',sans-serif;width:100%;transition:border-color .2s;
+  outline:none;
+}
+.form-fields input:focus,.form-fields textarea:focus{border-color:rgba(212,41,26,.5);}
+.form-fields input::placeholder,.form-fields textarea::placeholder{color:var(--muted);}
+.form-fields textarea{resize:none;height:70px;}
+
+/* ─── LOCATION OPTIONS ─── */
+.location-section{margin-bottom:6px;}
+.location-label{font-size:.78rem;font-weight:700;color:var(--red);margin-bottom:8px;display:flex;align-items:center;gap:6px;letter-spacing:.04em;text-transform:uppercase;}
+.location-tabs{display:flex;gap:8px;margin-bottom:10px;}
+.loc-tab{
+  flex:1;padding:9px 8px;border-radius:10px;font-size:.75rem;font-weight:600;
+  border:1.5px solid rgba(255,255,255,.12);background:transparent;color:var(--muted);
+  cursor:pointer;transition:all .2s;text-align:center;
+}
+.loc-tab.on{border-color:var(--red);background:rgba(212,41,26,.12);color:#fff;}
+.loc-panel{display:none;}
+.loc-panel.on{display:block;}
+.pin-link-input{
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);
+  border-radius:12px;padding:11px 14px;font-size:.85rem;color:#fff;
+  width:100%;outline:none;transition:border-color .2s;
+  font-family:'Inter',sans-serif;
+}
+.pin-link-input:focus{border-color:rgba(212,41,26,.5);}
+.pin-link-input::placeholder{color:var(--muted);}
+.pin-hint{font-size:.7rem;color:var(--muted);margin-top:6px;line-height:1.45;}
+.map-embed-wrap{
+  border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.1);
+  position:relative;height:200px;background:#1e1e1e;margin-top:4px;
+}
+.map-embed-wrap iframe{width:100%;height:100%;border:none;display:block;}
+.map-select-btn{
+  position:absolute;bottom:10px;left:50%;transform:translateX(-50%);
+  background:var(--red);color:#fff;border:none;border-radius:50px;
+  padding:8px 18px;font-size:.75rem;font-weight:700;cursor:pointer;white-space:nowrap;
+  box-shadow:0 2px 10px rgba(0,0,0,.5);
+}
+.map-confirm-note{font-size:.7rem;color:var(--muted);margin-top:7px;text-align:center;}
+
+.checkout-btns{display:flex;gap:10px;}
+.wa-b,.em-b{
+  flex:1;padding:14px 10px;border:none;border-radius:14px;font-size:.85rem;font-weight:700;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;
+  transition:background .2s;
+}
+.wa-b{background:#25D366;color:#fff;}
+.wa-b:hover{background:#1ebe5d;}
+.em-b{background:var(--red);color:#fff;}
+.em-b:hover{background:#b5210f;}
+
+/* ─── TOAST ─── */
+.toast{
+  position:fixed;bottom:90px;left:50%;transform:translateX(-50%);
+  background:#222;border:1px solid var(--red);border-radius:50px;
+  padding:11px 24px;font-size:.85rem;color:#fff;z-index:600;
+  opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap;
+  max-width:90vw;overflow:hidden;text-overflow:ellipsis;
+}
+.toast.on{opacity:1;}
+
+/* ─── IMAGE LIGHTBOX ─── */
+.lbox{position:fixed;inset:0;background:rgba(0,0,0,.93);z-index:700;display:none;align-items:center;justify-content:center;padding:20px;}
+.lbox.open{display:flex;}
+.lbox img{max-width:100%;max-height:90svh;border-radius:14px;object-fit:contain;}
+.lbox-close{position:absolute;top:18px;right:18px;background:rgba(255,255,255,.12);border:none;color:#fff;width:42px;height:42px;border-radius:50%;font-size:1.3rem;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+</style>
+</head>
+<body>
+
+<!-- NAV (no Deals link) -->
+<nav>
+  <a class="logo" href="#home">
+    <span class="logo-icon">🍕</span>
+    <div class="logo-text">Italian Pizza <span>PWD · Islamabad</span></div>
+  </a>
+  <div class="nav-r">
+    <div class="nav-links">
+      <a href="#menu">Menu</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <button class="cart-btn" onclick="toggleCart()">
+      🛒 Cart <span class="c-badge" id="cCount">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">🔥 PWD Islamabad's Favourite</div>
+    <h1>Authentically <em>Italian,</em><br/>Crafted for Islamabad</h1>
+    <p class="hero-sub">Crown Crust, Malai Boti, Kabab Stuffed Pizzas &amp; more — baked fresh and delivered in minutes.</p>
+    <div class="hero-stats">
+      <span class="stat hot">⭐ 4.0 &nbsp;·&nbsp; 536 Reviews</span>
+      <span class="stat">🕑 Open till 2 AM</span>
+      <span class="stat">🛵 Home Delivery</span>
+      <span class="stat">🍽️ Dine-in Available</span>
+    </div>
+    <div class="hero-ctas">
+      <a href="#deals" class="btn-red">🔥 See Today's Deals</a>
+      <a href="tel:+923335092388" class="btn-ghost">📞 Call to Order</a>
+    </div>
+  </div>
+  <div class="scroll-hint"><div class="scroll-arrow"></div>Scroll</div>
+</section>
+
+<!-- FEATURED DEALS -->
+<section id="deals">
+  <div class="max-w">
+    <div class="s-label">Hot Right Now</div>
+    <div class="s-title">Summer &amp; Crazy Deals 🔥</div>
+    <p class="s-sub">Real prices from our menu — grab a deal before it's gone.</p>
+    <div class="deals-grid">
+
+      <div class="deal-card">
+        <div class="deal-img">
+          <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=500&q=85" alt="Crown Crust Pizza" loading="lazy" onclick="openLbox(this)"/>
+          <span class="deal-save-tag">Save Rs 140</span>
+        </div>
+        <div class="deal-body">
+          <div class="deal-name">Summer Deal 3 – Crown Crust Bundle</div>
+          <div class="deal-desc">1 Crown Crust Pizza Reg 7" + Pepsi 345ml. The crowd's all-time favourite!</div>
+          <div class="deal-footer">
+            <div class="deal-price"><span class="dp-now">Rs 1,259</span><span class="dp-was">Rs 1,399</span></div>
+            <button class="add-to-cart" onclick="addItem('Summer Deal 3 – Crown Crust Bundle','Crown Crust 7&quot; + Pepsi 345ml',1259)">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="deal-card">
+        <div class="deal-img">
+          <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500&q=85" alt="Zinger Burger" loading="lazy" onclick="openLbox(this)"/>
+          <span class="deal-save-tag">Save Rs 70</span>
+        </div>
+        <div class="deal-body">
+          <div class="deal-name">Crazy Deal 1 – Zinger + Pepsi</div>
+          <div class="deal-desc">1 Crispy Zinger Burger with chilled Pepsi 345ml. Quick &amp; satisfying.</div>
+          <div class="deal-footer">
+            <div class="deal-price"><span class="dp-now">Rs 629</span><span class="dp-was">Rs 699</span></div>
+            <button class="add-to-cart" onclick="addItem('Crazy Deal 1 – Zinger + Pepsi','Zinger Burger + Pepsi 345ml',629)">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="deal-card">
+        <div class="deal-img">
+          <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=500&q=85" alt="BBQ Pizza" loading="lazy" onclick="openLbox(this)"/>
+          <span class="deal-save-tag">Save Rs 270</span>
+        </div>
+        <div class="deal-body">
+          <div class="deal-name">Crazy Deal 9 – BBQ + 2 Zingers</div>
+          <div class="deal-desc">1 BBQ Pizza Regular + 2 Crispy Zinger Burgers. Perfect for sharing!</div>
+          <div class="deal-footer">
+            <div class="deal-price"><span class="dp-now">Rs 2,429</span><span class="dp-was">Rs 2,699</span></div>
+            <button class="add-to-cart" onclick="addItem('Crazy Deal 9 – BBQ + 2 Zingers','BBQ Pizza Reg + 2 Crispy Zingers',2429)">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="deal-card">
+        <div class="deal-img">
+          <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=500&q=85" alt="Family Pizza Deal" loading="lazy" onclick="openLbox(this)"/>
+          <span class="deal-save-tag">Save Rs 339</span>
+        </div>
+        <div class="deal-body">
+          <div class="deal-name">Crazy Deal 8 – Big Family Bundle</div>
+          <div class="deal-desc">Crown Crust Med 10" + Malai Boti Pizza 7" + Pepsi 1 Litre. Feeds the whole squad.</div>
+          <div class="deal-footer">
+            <div class="deal-price"><span class="dp-now">Rs 3,050</span><span class="dp-was">Rs 3,389</span></div>
+            <button class="add-to-cart" onclick="addItem('Crazy Deal 8 – Big Family Bundle','Crown Crust 10&quot; + Malai Boti 7&quot; + Pepsi 1L',3050)">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="deal-card">
+        <div class="deal-img">
+          <img src="https://images.unsplash.com/photo-1590947132387-155cc02f3212?w=500&q=85" alt="Malai Boti Pizza" loading="lazy" onclick="openLbox(this)"/>
+          <span class="deal-save-tag">Save Rs 130</span>
+        </div>
+        <div class="deal-body">
+          <div class="deal-name">Summer Deal 5 – Two Minis + Drink</div>
+          <div class="deal-desc">1 BBQ Pizza Mini + 1 Malai Boti Pizza Mini + Pepsi 500ml. All-star combo.</div>
+          <div class="deal-footer">
+            <div class="deal-price"><span class="dp-now">Rs 1,754</span><span class="dp-was">Rs 1,949</span></div>
+            <button class="add-to-cart" onclick="addItem('Summer Deal 5 – Two Minis + Drink','BBQ Mini + Malai Boti Mini + Pepsi',1754)">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="deal-card">
+        <div class="deal-img">
+          <img src="https://images.unsplash.com/photo-1544982503-9f984c14501a?w=500&q=85" alt="Bahari Rolls" loading="lazy" onclick="openLbox(this)"/>
+          <span class="deal-save-tag">Save Rs 169</span>
+        </div>
+        <div class="deal-body">
+          <div class="deal-name">Crazy Deal 6 – Rolls + Wings + Fries</div>
+          <div class="deal-desc">4 Bahari Rolls + 4 BBQ Wings + Portion of Fries. A snacker's paradise.</div>
+          <div class="deal-footer">
+            <div class="deal-price"><span class="dp-now">Rs 1,520</span><span class="dp-was">Rs 1,689</span></div>
+            <button class="add-to-cart" onclick="addItem('Crazy Deal 6 – Rolls + Wings + Fries','4 Bahari Rolls + 4 Wings + Fries',1520)">+</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="max-w">
+    <div class="s-label">Full Menu</div>
+    <div class="s-title">Order What You Love</div>
+    <p class="s-sub">Fresh from the oven, every single time.</p>
+    <div class="menu-tabs">
+      <button class="tab on" onclick="switchCat(this,'pizzas')">🍕 Pizzas</button>
+      <button class="tab" onclick="switchCat(this,'crown')">👑 Crown Crust</button>
+      <button class="tab" onclick="switchCat(this,'burgers')">🍔 Burgers</button>
+      <button class="tab" onclick="switchCat(this,'pasta')">🍝 Pasta</button>
+      <button class="tab" onclick="switchCat(this,'wraps')">🌯 Wraps</button>
+      <button class="tab" onclick="switchCat(this,'drinks')">🥤 Drinks</button>
+    </div>
+
+    <!-- PIZZAS -->
+    <div class="menu-list m-cat on" id="cat-pizzas">
+      <div class="m-item" onclick="addItem('Chicken Tikka BBQ Pizza','BBQ chicken, cheese, onion, capsicum & BBQ tomato sauce',899)">
+        <div class="mi-img"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=250&q=75" alt="Chicken Tikka BBQ Pizza" loading="lazy"/></div>
+        <div class="mi-body">
+          <div class="mi-name">Chicken Tikka BBQ Pizza</div>
+          <div class="mi-desc">BBQ chicken, cheese, onion, capsicum &amp; BBQ tomato sauce</div>
+          <div class="mi-foot"><div><span class="mi-price">from Rs 899</span><span class="mi-sizes"> · Mini / Reg / Med</span></div></div>
+        </div>
+        <button class="mi-add" onclick="event.stopPropagation();addItem('Chicken Tikka BBQ Pizza','',899)">+</button>
+      </div>
+      <div class="m-item" onclick="addItem('Italian Pizza Special','Special BBQ chicken, Mozzarella, Cheddar, olives, mushrooms',999)">
+        <div class="mi-img"><img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=250&q=75" alt="Italian Pizza Special" loading="lazy"/></div>
+        <div class="mi-body">
+          <div class="mi-name">Italian Pizza Special ⭐</div>
+          <div class="mi-desc">Special marinate BBQ chicken, Mozzarella &amp; Cheddar, olives, mushrooms, capsicum &amp; tomato</div>
+          <div class="mi-foot"><div><span class="mi-price">from Rs 999</span><span class="mi-sizes"> · Mini / Reg / Med</span></div></div>
+        </div>
+        <button class="mi-add" onclick="event.stopPropagation();addItem('Italian Pizza Special','',999)">+</button>
+      </div>
+      <div class="m-item" onclick="addItem('Chicken Grilled Pizza','Roasted chicken, black olives, green pepper, bell pepper & tomato',1199)">
+        <div class="mi-img"><img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=250&q=75" alt="Chicken Grilled Pizza" loading="lazy"/></div>
+        <div class="mi-body">
+          <div class="mi-name">Chicken Grilled Pizza</div>
+          <div class="mi-desc">Roasted chicken, black olives, green &amp; bell pepper, tomato &amp; rich tomato sauce</div>
+          <div class="mi-foot"><div><span class="mi-price">from Rs 1,199</span><span class="mi-sizes"> · Reg / Med</span></div></div>
+        </div>
+        <button class="mi-add" onclick="event.stopPropagation();addItem('Chicken Grilled Pizza','',1199)">+</button>
+      </div>
+      <div class="m-item" onclick="addItem('Chicken Fajita Pizza','Grilled chicken, cheese, green pepper, Italian fajita sausages & onion',899)">
+        <div class="mi-img"><img src="https://images.unsplash.com/photo-1565299507177-b0ac66763828?w=250&q=75" alt="Chicken Fajita Pizza" loading="lazy"/></div>
+        <div class="mi-body">
+          <div class="mi-name">Chicken Fajita Pizza</div>
+          <div class="mi-desc">Grilled chicken, cheese, green pepper, Italian fajita sausages &amp; onion</div>
+          <div class="mi-foot"><div><span class="mi-price">from Rs 899</span></div></div>
+        </div>
+        <button class="mi-add" onclick="event.stopPropagation();addItem('Chicken Fajita Pizza','',899)">+</button>
+      </div>
+      <div class="m-item" onclick="addItem('Lahori Spicy Pizza','Lahori special chicken, tomato, onions, mushrooms, sauce & cheese',999)">
+        <div class="mi-img"><img src="https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?w=250&q=75" alt="Lahori Spicy" loading="lazy"/></div>
+        <div class="mi-body">
+          <div class="mi-name">Lahori Spicy Pizza 🌶️</div>
+          <div class="mi-desc">Lahori special chicken, tomato, onions, mushrooms, sauce &amp; cheese</div>
+          <div class="mi-foot"><div><span class="mi-price">from Rs 999</span></div></div>
+        </div>
+        <button class="mi-add" onclick="event.stopPropagation();addItem('Lahori Spicy Pizza','',999)">+</button>
+      </div>
+      <div class="m-item" onclick="addItem('Tandoori Pizza','Tandoori chicken, cheese, green pepper, onions, tomato & rings',999)">
+        <div class="mi-img"><img src="https://images.unsplash.com/photo-1590947132387-155cc02f3212?w=250&q=75" alt="Tandoori Pizza" loading="lazy"/></div>
+        <div class="mi-body">
+          <div class="mi-name">Tandoori Pizza 🔥</div>
+          <div class="mi-desc">Tandoori special chicken, cheese, green pepper, onions, tomato &amp; tomato rings</div>
+          <div class="mi-foot"><div><span class="mi-price">from Rs 999</span></div></div>
+        </div>
+        <button class="mi-add" onclick="event.stopPropagation();addItem('Tandoori Pizza','',999)">+</button>
+      </div>
+      <div class="m-item" onclick="addItem('Hot & Spicy Pizza','Cheese, hot & spicy chicken, green pepper, olives, capsicum, hot chili',899)">
+        <div class="mi-img"><img src="https://images.unsplash.com/photo-1628840042765-356cda07504e?w=250&q=75" alt="Hot Spicy Pizza" loading="lazy"/></div>
+        <div class="mi-body">
+          <div class="mi-name">Hot &amp; Spicy Pizza 🌶️</div>
+          <div class="mi-desc">Cheese, hot &amp; spicy chicken, green pepper, olives, capsicum, hot chili &amp; tomato</div>
+          <div class="mi-foot"><div><span class="mi-price">from Rs 899</span></div></div>
+        </div>
+        <button class="mi-add" onclick="event.stopPropagation();addItem('Hot & Spicy Pizza','',899)">+</button>
+      </div>
+      <div class="m-item" onclick="addItem('Mushroom Pizza','Mozzarella, onion, tomato, chicken chunks & lots of mushroom',949)">
+        <div class="mi-img"><img src="https://images.unsplash.com/photo-1585238342024-78d387f4a707?w=250&q=75" alt="Mushroom Pizza" loading="lazy"/></div>
+        <div class="mi-body">
+          <div class="mi-name">Mushroom Pizza 🍄</div>
+          <div class="mi-desc">Mozzarella cheese, onion, tomato sauce, chicken chunks &amp; lots of mushroom, green pepper</div>
+          <div class="mi-foot"><div><span class="mi-price">from Rs 949</span></div></div>
+        </div>
+        <button class="mi-add" onclick="event.stopPropagation();addItem('Mushroom Pizza','',949)">+</button>
+      </div>
+    </div>
+
+    <!-- CROWN CRUST -->
+    <div class="menu-list m-cat" id="cat-crown">
+      <div class="m-item" onclick="addItem('Crown Crust Pizza 7 Inches','Grilled chicken, olives, onions, capsicum & lots of cheese',1249)">
+        <div class="mi-img"><img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=250&q=75" alt="Crown Crust 7" loading="lazy"/></div>
+        <div class="mi-body">
+          <div class="mi-name">Crown Crust Pizza 7" 👑</div>
+          <div class="mi-desc">Grilled chicken, olives, onions, capsicum &amp; lot of cheese on a stuffed crown crust</div>
+          <div class="mi-foot"><div><span class="mi-price">Rs 1,249</span></div></div>
+        </div>
+        <button class="mi-add" onclick="event.stopPropagation();addItem('Crown Crust Pizza 7 Inches','',1249)">+</button>
+      </div>
+      <div class="m-item" onclick="addItem('Crown Crust Pizza 10 Inches','Large Crown Crust with extra cheese & grilled chicken',1899)">
+        <div class="mi-img"><img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=250&q=75" alt="Crown Crust 10" loading="lazy"/></div>
+        <div class="mi-body">
+          <div class="mi-name">Crown Crust Pizza 10" 👑</div>
+          <div class="mi-desc">Large Crown Crust — extra cheese, loaded grilled chicken, olives &amp; capsicum</div>
+          <div class="mi-foot"><div><span class="mi-price">Rs 1,899</span></div></div>
+        </div>
+        <button class="mi-add" onclick="event.stopPropagation();addItem('Crown Crust Pizza 10 Inches','',1899)">+</button>
+      </div>
+      <div class="m-item" onclick="addItem('Malai Boti Crown Crust','Tender malai boti chicken on crown crust base',1349)">
+        <div class="mi-img"><img src="https://images.unsplash.com/photo-1565299507177-b0ac66763828?w=250&q=75" alt="Malai Boti Crown" loading="lazy"/></div>
+        <div class="mi-body">
+          <div class="mi-name">Malai Boti Crown Crust ⭐</div>
+          <div class="mi-desc">Tender malai boti chicken, cream cheese &amp; herbs on our signature stuffed crown crust</div>
+          <div class="mi-foot"><div><span class="mi-price">from Rs 1,349</span></div></div>
+        </div>
+        <button class="mi-add" onclick="event.stopPropagation();addItem('Malai Boti Crown Crust','',1349)">+</button>
+      </div>
+    </div>
+
+    <!-- BURGERS -->
+    <div class="menu-list m-cat" id="cat-burgers">
+      <div class="m-item" onclick="addItem('Crispy Zinger Burger','Classic crispy zinger with sauces & fresh veggies',350)">
+        <div class="mi-img"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=250&q=75" alt="Zinger Burger" loading="lazy"/></div>
+        <div class="mi-body">
+          <div class="mi-name">Crispy Zinger Burger 🍔</div>
+          <div class="mi-desc">Golden-fried crispy zinger fillet with lettuce, mayo &amp; signature sauces</div>
+          <div class="mi-foot"><div><span class="mi-price">Rs 350</span></div></div>
+        </div>
+        <button class="mi-add" onclick="event.stopPropagation();addItem('Crispy Zinger Burger','',350)">+</button>
+      </div>
+      <div class="m-item" onclick="addItem('BBQ Smoky Burger','Smoked BBQ chicken patty with caramelised onions',420)">
+        <div class="mi-img"><img src="https://images.unsplash.com/photo-1553979459-d2229ba7433a?w=250&q=75" alt="BBQ Burger" loading="lazy"/></div>
+        <div class="mi-body">
+          <div class="mi-name">BBQ Smoky Burger 🔥</div>
+          <div class="mi-desc">Smoked BBQ chicken patty, caramelised onions, cheddar &amp; smoky BBQ sauce</div>
+          <div class="mi-foot"><div><span class="mi-price">Rs 420</span></div></div>
+        </div>
+        <button class="mi-add" onclick="event.stopPropagation();addItem('BBQ Smoky Burger','',420)">+</button>
+      </div>
+      <div class="m-item" onclick="addItem('Double Decker Burger','Double patty loaded burger for the hungry',550)">
+        <div class="mi-img"><img src="https://images.unsplash.com/photo-1586816001966-79b736744398?w=250&q=75" alt="Double Burger" loading="lazy"/></div>
+        <div class="mi-body">
+          <div class="mi-name">Double Decker Burger 💪</div>
+          <div class="mi-desc">Two crispy patties, double cheese, fresh tomato, pickle &amp; our special sauce</div>
+          <div class="mi-foot"><div><span class="mi-price">Rs 550</span></div></div>
+        </div>
+        <button class="mi-add" onclick="event.stopPropagation();addItem('Double Decker Burger','',550)">+</button>
+      </div>
+    </div>
+
+    <!-- PASTA -->
+    <div class="menu-list m-cat" id="cat-pasta">
+      <div class="m-item" onclick="addItem('Cheesy Chicken Pasta','Creamy white sauce pasta with chicken chunks',550)">
+        <div class="mi-img"><img src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=250&q=75" alt="Chicken Pasta" loading="lazy"/></div>
+        <div class="mi-body">
+          <div class="mi-name">Cheesy Chicken Pasta ⭐</div>
+          <div class="mi-desc">Creamy white sauce penne pasta with tender chicken chunks &amp; loads of cheese</div>
+          <div class="mi-foot"><div><span class="mi-price">Rs 550</span></div></div>
+        </div>
+        <button class="mi-add" onclick="event.stopPropagation();addItem('Cheesy Chicken Pasta','',550)">+</button>
+      </div>
+      <div class="m-item" onclick="addItem('Crunchy Chicken Pasta','Pasta with crunchy chicken pieces and tangy sauce',580)">
+        <div class="mi-img"><img src="https://images.unsplash.com/photo-1555949258-eb67b1ef0ceb?w=250&q=75" alt="Crunchy Pasta" loading="lazy"/></div>
+        <div class="mi-body">
+          <div class="mi-name">Crunchy Chicken Pasta</div>
+          <div class="mi-desc">Penne pasta with crunchy fried chicken bites, tangy tomato sauce &amp; parmesan</div>
+          <div class="mi-foot"><div><span class="mi-price">Rs 580</span></div></div>
+        </div>
+        <button class="mi-add" onclick="event.stopPropagation();addItem('Crunchy Chicken Pasta','',580)">+</button>
+      </div>
+    </div>
+
+    <!-- WRAPS -->
+    <div class="menu-list m-cat" id="cat-wraps">
+      <div class="m-item" onclick="addItem('Bahari Roll','Classic Bahari chicken roll with sauces',220)">
+        <div class="mi-img"><img src="https://images.unsplash.com/photo-1544982503-9f984c14501a?w=250&q=75" alt="Bahari Roll" loading="lazy"/></div>
+        <div class="mi-body">
+          <div class="mi-name">Bahari Roll 🌯</div>
+          <div class="mi-desc">Classic Bahari chicken tikka roll with fresh herbs, chutneys &amp; crispy layers</div>
+          <div class="mi-foot"><div><span class="mi-price">Rs 220</span></div></div>
+        </div>
+        <button class="mi-add" onclick="event.stopPropagation();addItem('Bahari Roll','',220)">+</button>
+      </div>
+      <div class="m-item" onclick="addItem('Bihari Roll','Tender Bihari kabab roll with onions & chutney',250)">
+        <div class="mi-img"><img src="https://images.unsplash.com/photo-1593759608142-e976d7f545cb?w=250&q=75" alt="Bihari Roll" loading="lazy"/></div>
+        <div class="mi-body">
+          <div class="mi-name">Bihari Roll ⭐</div>
+          <div class="mi-desc">Tender Bihari kabab wrapped with onions, fresh chutney &amp; paratha</div>
+          <div class="mi-foot"><div><span class="mi-price">Rs 250</span></div></div>
+        </div>
+        <button class="mi-add" onclick="event.stopPropagation();addItem('Bihari Roll','',250)">+</button>
+      </div>
+    </div>
+
+    <!-- DRINKS -->
+    <div class="menu-list m-cat" id="cat-drinks">
+      <div class="m-item" onclick="addItem('Pepsi 345ml','Chilled Pepsi can',80)">
+        <div class="mi-img"><img src="https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=250&q=75" alt="Pepsi" loading="lazy"/></div>
+        <div class="mi-body">
+          <div class="mi-name">Pepsi 345ml</div>
+          <div class="mi-desc">Chilled can of Pepsi</div>
+          <div class="mi-foot"><div><span class="mi-price">Rs 80</span></div></div>
+        </div>
+        <button class="mi-add" onclick="event.stopPropagation();addItem('Pepsi 345ml','',80)">+</button>
+      </div>
+      <div class="m-item" onclick="addItem('Pepsi 500ml','Chilled Pepsi bottle',120)">
+        <div class="mi-img"><img src="https://images.unsplash.com/photo-1553456558-aff63285bdd1?w=250&q=75" alt="Pepsi 500ml" loading="lazy"/></div>
+        <div class="mi-body">
+          <div class="mi-name">Pepsi 500ml</div>
+          <div class="mi-desc">Chilled Pepsi bottle</div>
+          <div class="mi-foot"><div><span class="mi-price">Rs 120</span></div></div>
+        </div>
+        <button class="mi-add" onclick="event.stopPropagation();addItem('Pepsi 500ml','',120)">+</button>
+      </div>
+      <div class="m-item" onclick="addItem('Pepsi 1 Litre','Large Pepsi bottle',180)">
+        <div class="mi-img"><img src="https://images.unsplash.com/photo-1554866585-cd94860890b7?w=250&q=75" alt="Pepsi 1L" loading="lazy"/></div>
+        <div class="mi-body">
+          <div class="mi-name">Pepsi 1 Litre 🍾</div>
+          <div class="mi-desc">Large Pepsi bottle — great for sharing</div>
+          <div class="mi-foot"><div><span class="mi-price">Rs 180</span></div></div>
+        </div>
+        <button class="mi-add" onclick="event.stopPropagation();addItem('Pepsi 1 Litre','',180)">+</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="max-w">
+    <div class="s-label">Why Italian Pizza PWD</div>
+    <div class="s-title">Islamabad Trusts Us 🏆</div>
+    <div class="why-grid">
+      <div class="why-card"><div class="why-icon">🔥</div><div class="why-label">Stone-Baked Fresh</div><div class="why-desc">Every pizza baked to a crispy golden perfection in our stone oven</div></div>
+      <div class="why-card"><div class="why-icon">⚡</div><div class="why-label">Fast Delivery</div><div class="why-desc">Hot &amp; fresh at your door — we don't keep you waiting</div></div>
+      <div class="why-card"><div class="why-icon">💰</div><div class="why-label">Unbeatable Prices</div><div class="why-desc">Rs 1–4,000 range — quality you can afford, every single day</div></div>
+      <div class="why-card"><div class="why-icon">🌙</div><div class="why-label">Open Till 2 AM</div><div class="why-desc">Late night craving? We've got you every night of the week</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="max-w">
+    <div class="s-label">Customer Reviews</div>
+    <div class="s-title">What Islamabad Says</div>
+    <div class="rating-hero">
+      <div class="r-big">4.0</div>
+      <div class="r-details">
+        <div class="stars-row">★★★★☆</div>
+        <p>536 reviews on Google Maps</p>
+        <p style="margin-top:4px;font-size:.74rem;color:#666;">500+ ratings on Foodpanda</p>
+      </div>
+    </div>
+    <div class="reviews-grid">
+      <div class="r-card">
+        <div class="r-head"><div class="r-av" style="background:#1565c0">G</div><div><div class="r-name">Ghias Raja</div><div class="r-meta">10 months ago &nbsp;·&nbsp; <span class="r-stars">★★★★★</span></div></div></div>
+        <p class="r-text">Ordered from Italiano PWD once again — had an excellent experience. Tried their Bihari Rolls, Crunchy Chicken Pasta, and Crown Crust. The taste was absolutely amazing, just as consistent and flavourful as always. 👌</p>
+        <div class="r-response"><strong>Owner's reply:</strong><p>Dear valued Customer, thank you for sharing your wonderful experience with us! We're thrilled to hear that our food met your expectations.</p></div>
+      </div>
+      <div class="r-card">
+        <div class="r-head"><div class="r-av" style="background:#2e7d32">M</div><div><div class="r-name">Malik Ihtisam</div><div class="r-meta">5 months ago &nbsp;·&nbsp; <span class="r-stars">★★★★★</span></div></div></div>
+        <p class="r-text">I like Italian pizza and it's taste. Food quality is great! 😋</p>
+        <div class="r-response"><strong>Owner's reply:</strong><p>Thank you very much for your kind feedback! 🙏</p></div>
+      </div>
+      <div class="r-card">
+        <div class="r-head"><div class="r-av" style="background:#6a1a8a">V</div><div><div class="r-name">Visitor Highlight</div><div class="r-meta">11 months ago &nbsp;·&nbsp; <span class="r-stars">★★★★★</span></div></div></div>
+        <p class="r-text">"Malai Boti Pizza. All time favourite." — left as a highlight on the Google listing. Says it all! 🍕🔥</p>
+      </div>
+      <div class="r-card">
+        <div class="r-head"><div class="r-av" style="background:#c62828">M</div><div><div class="r-name">Marina</div><div class="r-meta">Mar 2025 · Foodpanda &nbsp;·&nbsp; <span class="r-stars">★★★★★</span></div></div></div>
+        <p class="r-text">Unexpectedly too good — the Crown Crust pizza at such an economical price! Tried it for the first time and absolutely loved it. Will definitely order again. 🙌</p>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:24px;">
+      <a href="https://maps.app.goo.gl/pWbNYr4JJ6LXGtwG6" target="_blank" class="btn-ghost" style="font-size:.82rem;padding:11px 24px;display:inline-block;">Read All 536 Reviews →</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="max-w">
+    <div class="s-label">Find Us</div>
+    <div class="s-title">Visit or Call Us</div>
+    <div class="contact-wrap">
+      <div class="contact-box">
+        <div class="c-row"><span class="c-ico">📞</span><div class="c-info"><strong>Phone / WhatsApp</strong><span><a href="tel:+923335092388">0333-5092388</a> &nbsp;|&nbsp; <a href="tel:+923145253217">0314-5253217</a></span><span style="display:block;margin-top:2px;"><a href="tel:+925159581670">051-5958167</a></span></div></div>
+        <div class="c-row"><span class="c-ico">📍</span><div class="c-info"><strong>Address</strong><span>Askari Bank Building, Main PWD Road, PWD Housing Society Sector A, Islamabad</span><span style="display:block;font-size:.72rem;color:#555;margin-top:2px;">Located in: Diners Complex</span></div></div>
+        <div class="c-row"><span class="c-ico">🕑</span><div class="c-info"><strong>Opening Hours</strong><span>Every Day — Open till 2:00 AM</span></div></div>
+        <div class="c-row"><span class="c-ico">📘</span><div class="c-info"><strong>Facebook</strong><span><a href="https://www.facebook.com/italianpizzaPWD/" target="_blank">Italian Pizza PWD Official Page</a></span></div></div>
+        <div class="c-row"><span class="c-ico">🛵</span><div class="c-info"><strong>Order Online</strong><span><a href="https://www.foodpanda.pk/restaurant/t1qu/italian-pizza-pwd" target="_blank">Foodpanda (10% off available)</a></span></div></div>
+        <div style="margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <a href="tel:+923335092388" class="wa-b" style="border-radius:11px;text-decoration:none;font-size:.84rem;">📞 Call Now</a>
+          <a href="https://wa.me/923335092388?text=Hi! I want to place an order 🍕" target="_blank" class="em-b" style="border-radius:11px;text-decoration:none;font-size:.84rem;">💬 WhatsApp</a>
+        </div>
+      </div>
+      <div class="map-box">
+        <div class="map-placeholder">
+          <div class="map-icon">📍</div>
+          <p>Askari Bank Building,<br/>Main PWD Road,<br/>PWD Housing Society, <strong style="color:#fff;">Islamabad</strong></p>
+          <p style="font-size:.74rem;color:#555;">Near Diners · H4FX+63 Islamabad</p>
+        </div>
+        <a href="https://maps.google.com/?q=Italian+Pizza+PWD+Islamabad" target="_blank" class="map-cta">📍 Open in Google Maps</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Italian <span>Pizza</span></div>
+  <p>PWD Housing Society · Islamabad, Pakistan</p>
+  <p style="margin-top:6px;">📞 <a href="tel:+923335092388">0333-5092388</a> &nbsp;·&nbsp; Open till 2 AM daily</p>
+  <p style="margin-top:12px;font-size:.7rem;">Website by <a href="#">MS Tech</a> &nbsp;·&nbsp; © 2025 Italian Pizza PWD</p>
+</footer>
+
+<!-- CART OVERLAY -->
+<div class="overlay" id="cartOverlay" onclick="overlayClose(event)">
+  <div class="sheet" id="cartSheet">
+    <div class="sheet-head">
+      <div class="sheet-title">🛒 Your Order</div>
+      <button class="close-x" onclick="toggleCart()">✕</button>
+    </div>
+    <div class="sheet-body" id="cartBody">
+      <div class="empty-cart">Cart is empty — add something delicious! 🍕</div>
+    </div>
+    <div class="sheet-foot" id="cartFoot" style="display:none">
+      <div class="total-row">
+        <span>Order Total</span>
+        <span id="cartTotal">Rs 0</span>
+      </div>
+
+      <!-- EXTRAS SECTION -->
+      <div class="extras-section">
+        <div class="extras-title">🧂 Add Extras to Your Order</div>
+        <div class="extras-grid" id="extrasGrid">
+          <div class="extra-item" onclick="toggleExtra(this,'Ketchup Pack',20)" data-name="Ketchup Pack" data-price="20">
+            <div class="extra-left"><div class="extra-name">🍅 Ketchup Pack</div><div class="extra-price">+ Rs 20</div></div>
+            <div class="extra-check">✓</div>
+          </div>
+          <div class="extra-item" onclick="toggleExtra(this,'Chilli Sauce',25)" data-name="Chilli Sauce" data-price="25">
+            <div class="extra-left"><div class="extra-name">🌶️ Chilli Sauce</div><div class="extra-price">+ Rs 25</div></div>
+            <div class="extra-check">✓</div>
+          </div>
+          <div class="extra-item" onclick="toggleExtra(this,'Mayo Pack',25)" data-name="Mayo Pack" data-price="25">
+            <div class="extra-left"><div class="extra-name">🥛 Mayo Pack</div><div class="extra-price">+ Rs 25</div></div>
+            <div class="extra-check">✓</div>
+          </div>
+          <div class="extra-item" onclick="toggleExtra(this,'BBQ Sauce',30)" data-name="BBQ Sauce" data-price="30">
+            <div class="extra-left"><div class="extra-name">🍖 BBQ Sauce</div><div class="extra-price">+ Rs 30</div></div>
+            <div class="extra-check">✓</div>
+          </div>
+          <div class="extra-item" onclick="toggleExtra(this,'Garlic Dip',35)" data-name="Garlic Dip" data-price="35">
+            <div class="extra-left"><div class="extra-name">🧄 Garlic Dip</div><div class="extra-price">+ Rs 35</div></div>
+            <div class="extra-check">✓</div>
+          </div>
+          <div class="extra-item" onclick="toggleExtra(this,'1.5L Drink',150)" data-name="1.5L Drink" data-price="150">
+            <div class="extra-left"><div class="extra-name">🍶 1.5L Drink</div><div class="extra-price">+ Rs 150</div></div>
+            <div class="extra-check">✓</div>
+          </div>
+          <div class="extra-item" onclick="toggleExtra(this,'Extra Cheese',80)" data-name="Extra Cheese" data-price="80">
+            <div class="extra-left"><div class="extra-name">🧀 Extra Cheese</div><div class="extra-price">+ Rs 80</div></div>
+            <div class="extra-check">✓</div>
+          </div>
+          <div class="extra-item" onclick="toggleExtra(this,'Serving Plates',50)" data-name="Serving Plates" data-price="50">
+            <div class="extra-left"><div class="extra-name">🍽️ Serving Plates</div><div class="extra-price">+ Rs 50</div></div>
+            <div class="extra-check">✓</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DELIVERY DETAILS -->
+      <div class="form-fields">
+        <input type="text" id="fName" placeholder="Full name *"/>
+        <input type="tel" id="fPhone" placeholder="Phone number * (e.g. 0321-0000000)"/>
+        <input type="email" id="fEmail" placeholder="Email address (optional)"/>
+      </div>
+
+      <!-- LOCATION OPTIONS -->
+      <div class="location-section">
+        <div class="location-label">📍 Delivery Address</div>
+        <div class="location-tabs">
+          <button class="loc-tab on" onclick="switchLoc(this,'pin')">📌 Pin Location</button>
+          <button class="loc-tab" onclick="switchLoc(this,'map')">🗺️ Map</button>
+          <button class="loc-tab" onclick="switchLoc(this,'write')">✏️ Write Address</button>
+        </div>
+
+        <!-- Pin Location Panel -->
+        <div class="loc-panel on" id="loc-pin">
+          <input class="pin-link-input" id="fPinLink" placeholder="Paste your Google Maps pin link here…" oninput="updateLocFromPin()"/>
+          <p class="pin-hint">📌 Share your Google Maps pin link, or describe your exact location below.<br/><a href="https://maps.google.com" target="_blank" style="color:var(--gold);font-size:.7rem;">Open Google Maps to get a pin →</a></p>
+        </div>
+
+        <!-- Map Panel -->
+        <div class="loc-panel" id="loc-map">
+          <div class="map-embed-wrap">
+            <iframe
+              src="https://maps.google.com/maps?q=PWD+Housing+Society+Islamabad&output=embed&z=14"
+              allowfullscreen loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+            <button class="map-select-btn" onclick="openGoogleMapsPin()">📍 Select My Location on Maps</button>
+          </div>
+          <p class="map-confirm-note">After selecting your location on Google Maps, paste the share link in the Pin Location tab.</p>
+        </div>
+
+        <!-- Write Address Panel -->
+        <div class="loc-panel" id="loc-write">
+          <textarea id="fAddr" placeholder="Write your full delivery address…" style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:12px 14px;font-size:.88rem;color:#fff;font-family:'Inter',sans-serif;width:100%;outline:none;resize:none;height:80px;transition:border-color .2s;" onfocus="this.style.borderColor='rgba(212,41,26,.5)'" onblur="this.style.borderColor='rgba(255,255,255,.1)'"></textarea>
+        </div>
+      </div>
+
+      <textarea id="fNotes" placeholder="Any special instructions or requests…" style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:12px 14px;font-size:.88rem;color:#fff;font-family:'Inter',sans-serif;width:100%;outline:none;resize:none;height:65px;margin:10px 0 14px;transition:border-color .2s;" onfocus="this.style.borderColor='rgba(212,41,26,.5)'" onblur="this.style.borderColor='rgba(255,255,255,.1)'"></textarea>
+
+      <div class="checkout-btns">
+        <button class="wa-b" onclick="doWhatsApp()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          Place Order via WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lbox" id="lbox" onclick="closeLbox()">
+  <button class="lbox-close" onclick="closeLbox()">✕</button>
+  <img id="lboxImg" src="" alt=""/>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const PHONE = '923335092388';
+const EMAIL = 'italianpizzapwd@gmail.com';
+let cart = [];
+let extras = {}; // {name: price}
+let currentLocMode = 'pin';
+
+function switchCat(btn, id) {
+  document.querySelectorAll('.tab').forEach(b => b.classList.remove('on'));
+  document.querySelectorAll('.m-cat').forEach(c => c.classList.remove('on'));
+  btn.classList.add('on');
+  document.getElementById('cat-' + id).classList.add('on');
+}
+
+function switchLoc(btn, id) {
+  document.querySelectorAll('.loc-tab').forEach(b => b.classList.remove('on'));
+  document.querySelectorAll('.loc-panel').forEach(p => p.classList.remove('on'));
+  btn.classList.add('on');
+  document.getElementById('loc-' + id).classList.add('on');
+  currentLocMode = id;
+}
+
+function toggleExtra(el, name, price) {
+  if (extras[name] !== undefined) {
+    delete extras[name];
+    el.classList.remove('selected');
+  } else {
+    extras[name] = price;
+    el.classList.add('selected');
+  }
+  updateTotal();
+}
+
+function updateTotal() {
+  const itemTotal = cart.reduce((s,i) => s + i.price * i.qty, 0);
+  const extrasTotal = Object.values(extras).reduce((s,p) => s + p, 0);
+  document.getElementById('cartTotal').textContent = 'Rs ' + (itemTotal + extrasTotal).toLocaleString();
+}
+
+function addItem(name, desc, price) {
+  const ex = cart.find(i => i.name === name);
+  if (ex) ex.qty++;
+  else cart.push({ name, price, qty: 1 });
+  updateBadge();
+  toast('Added: ' + name.split('–')[0].trim() + ' 🍕');
+}
+
+function updateBadge() {
+  document.getElementById('cCount').textContent = cart.reduce((s,i) => s + i.qty, 0);
+}
+
+function renderCart() {
+  const body = document.getElementById('cartBody');
+  const foot = document.getElementById('cartFoot');
+  if (!cart.length) {
+    body.innerHTML = '<div class="empty-cart">Cart is empty — add something delicious! 🍕</div>';
+    foot.style.display = 'none';
+    return;
+  }
+  body.innerHTML = cart.map((item, i) => `
+    <div class="cart-line">
+      <div class="cl-name">${item.name}</div>
+      <div class="cl-qty">
+        <button class="q-btn" onclick="chQty(${i},-1)">−</button>
+        <span style="font-size:.88rem;color:#fff">${item.qty}</span>
+        <button class="q-btn" onclick="chQty(${i},1)">+</button>
+      </div>
+      <div class="cl-price">Rs ${(item.price * item.qty).toLocaleString()}</div>
+    </div>`).join('');
+  foot.style.display = 'block';
+  updateTotal();
+}
+
+function chQty(i, d) {
+  cart[i].qty += d;
+  if (cart[i].qty <= 0) cart.splice(i, 1);
+  updateBadge();
+  renderCart();
+}
+
+function toggleCart() {
+  const o = document.getElementById('cartOverlay');
+  o.classList.toggle('open');
+  if (o.classList.contains('open')) renderCart();
+}
+
+function overlayClose(e) {
+  if (e.target === document.getElementById('cartOverlay')) toggleCart();
+}
+
+function updateLocFromPin() {
+  // Just reads the value; used in buildOrder
+}
+
+function openGoogleMapsPin() {
+  window.open('https://maps.google.com', '_blank');
+}
+
+function getDeliveryAddress() {
+  if (currentLocMode === 'pin') {
+    const v = document.getElementById('fPinLink').value.trim();
+    return v || '';
+  } else if (currentLocMode === 'write') {
+    return document.getElementById('fAddr').value.trim();
+  } else {
+    // map mode - ask them to paste pin
+    const v = document.getElementById('fPinLink').value.trim();
+    return v ? v : 'Customer will share location via Google Maps';
+  }
+}
+
+function buildOrder() {
+  const name = document.getElementById('fName').value.trim();
+  const phone = document.getElementById('fPhone').value.trim();
+  const notes = document.getElementById('fNotes').value.trim();
+  const addr = getDeliveryAddress();
+
+  if (!name || !phone) { toast('Please enter your name & phone ✏️'); return null; }
+
+  const itemTotal = cart.reduce((s,i) => s + i.price * i.qty, 0);
+  const extrasTotal = Object.values(extras).reduce((s,p) => s + p, 0);
+  const grandTotal = itemTotal + extrasTotal;
+
+  let t = `🍕 *New Order — Italian Pizza PWD*\n\n`;
+  t += `👤 *Name:* ${name}\n📞 *Phone:* ${phone}\n`;
+  if (addr) t += `📍 *Address:* ${addr}\n`;
+  t += `\n*Order Items:*\n`;
+  cart.forEach(i => t += `• ${i.name} ×${i.qty} = Rs ${(i.price*i.qty).toLocaleString()}\n`);
+  if (Object.keys(extras).length) {
+    t += `\n*Extras:*\n`;
+    Object.entries(extras).forEach(([k,v]) => t += `• ${k} = Rs ${v}\n`);
+  }
+  t += `\n💰 *Total: Rs ${grandTotal.toLocaleString()}*`;
+  if (notes) t += `\n📝 *Notes:* ${notes}`;
+  return t;
+}
+
+function doWhatsApp() {
+  if (!cart.length) { toast('Add items first! 🍕'); return; }
+  const t = buildOrder();
+  if (!t) return;
+  window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(t)}`, '_blank');
+}
+
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('on');
+  clearTimeout(t._t);
+  t._t = setTimeout(() => t.classList.remove('on'), 2400);
+}
+
+function openLbox(img) {
+  document.getElementById('lboxImg').src = img.src.replace('w=500','w=1200').replace('w=250','w=1200');
+  document.getElementById('lbox').classList.add('open');
+}
+function closeLbox() {
+  document.getElementById('lbox').classList.remove('open');
+}
+</script>
+</body>
+</html>
